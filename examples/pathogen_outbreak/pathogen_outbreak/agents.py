@@ -20,7 +20,7 @@ class Citizen(CellAgent):
             if self.stage > 9:
                 chance_of_death = self.random.random()
 
-                if chance_of_death < 0.1:
+                if chance_of_death < self.model.death_chance:
                     self.state = "dead"
                     # self.remove()
 
@@ -33,7 +33,7 @@ class Citizen(CellAgent):
             ]
             for i in neighbors:
                 if i.state == "infected":
-                    if self.random.random() > 0.40:
+                    if self.random.random() < self.model.spread_chance:
                         self.state = "infected"
                     break
 

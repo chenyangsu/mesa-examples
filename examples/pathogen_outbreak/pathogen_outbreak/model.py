@@ -23,10 +23,14 @@ class PathogenModel(Model):
         quarantine_threshold_strt=25,
         quarantine_threshold_stp=5,
         compliance=0.25,
+        spread_chance=0.6,
+        death_chance=0.1,
         rng=None,
     ):
         super().__init__(rng=rng)
         self.compliance_rate = compliance
+        self.spread_chance = spread_chance
+        self.death_chance = death_chance
         self.quarantine_thresh_up = quarantine_threshold_strt
         self.quarantine_thresh_lw = quarantine_threshold_stp
         self.infected_count = 0
